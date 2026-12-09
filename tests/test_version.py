@@ -19,3 +19,14 @@ def test_about_shows_the_gpl_notices():
     text = about_text()
     for needed in (COPYRIGHT, __version__, "NO WARRANTY", "redistribute", "LICENSE.txt"):
         assert needed in text
+
+
+def test_window_icon_is_found_when_run_from_source():
+    # The same file is the EXE icon and is bundled for the window icon (packaging/jwAlbums.spec).
+    import os
+
+    from ui.main_window import icon_path
+    path = icon_path()
+    assert path and os.path.basename(path) == "jwAlbums.ico"
+    with open(path, "rb") as f:
+        assert f.read(4) == b"\x00\x00\x01\x00"   # .ico header

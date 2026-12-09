@@ -12,7 +12,7 @@ from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, 
                                                  VarFileInfo, VarStruct, VSVersionInfo)
 
 SRC = os.path.normpath(os.path.join(SPECPATH, "..", "src"))
-ICON = os.path.join(SPECPATH, "jwAlbums.ico")  # the EXE file icon (Explorer, desktop shortcuts)
+ICON = os.path.join(SPECPATH, "jwAlbums.ico")  # the EXE file icon, and bundled for the window icon
 
 # The version comes from src/app/version.py and shows in the EXE's Properties > Details.
 with open(os.path.join(SRC, "app", "version.py"), encoding="utf-8") as f:
@@ -54,7 +54,7 @@ a = Analysis(
     [os.path.join(SRC, "main.py")],
     pathex=[SRC],
     binaries=[],
-    datas=[],
+    datas=[(ICON, ".")],             # ui.main_window.icon_path() finds it in sys._MEIPASS
     hiddenimports=[],
     hookspath=[],
     runtime_hooks=[],

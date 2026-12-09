@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 import os
 import queue
+import sys
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -423,8 +424,21 @@ class MainWindow:
         txt.configure(state="disabled")
 
 
+def icon_path() -> str | None:
+    """jwAlbums.ico: bundled next to the code in the EXE, in packaging/ when run from source."""
+    base = getattr(sys, "_MEIPASS", None) or os.path.join(os.path.dirname(__file__), "..", "..", "packaging")
+    path = os.path.join(base, "jwAlbums.ico")
+    return path if os.path.isfile(path) else None
+
+
 def run_gui() -> None:
     root = tk.Tk()
+    icon = icon_path()
+    if icon:
+        try:
+            root.iconbitmap(default=icon)   # default=: every window, title bar and taskbar button
+        except tk.TclError:
+            log.warning("Could not load the window icon %s", icon)
     try:
         ttk.Style(root).theme_use("vista")
     except tk.TclError:
