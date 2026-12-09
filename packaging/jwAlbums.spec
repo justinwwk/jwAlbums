@@ -12,6 +12,7 @@ from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, 
                                                  VarFileInfo, VarStruct, VSVersionInfo)
 
 SRC = os.path.normpath(os.path.join(SPECPATH, "..", "src"))
+ICON = os.path.join(SPECPATH, "jwAlbums.ico")  # the EXE file icon (Explorer, desktop shortcuts)
 
 # The version comes from src/app/version.py and shows in the EXE's Properties > Details.
 with open(os.path.join(SRC, "app", "version.py"), encoding="utf-8") as f:
@@ -67,6 +68,7 @@ gui = EXE(
     name="jwAlbums",
     version=version_info("jwAlbums", "jwAlbums - iPhone Album Exporter"),
     console=False,
+    icon=ICON,
     upx=False,
     disable_windowed_traceback=False,
 )
@@ -76,5 +78,6 @@ cli = EXE(
     name="jwAlbumsCLI",
     version=version_info("jwAlbumsCLI", "jwAlbums command-line tool (developer)"),
     console=True,
+    icon=ICON,
     upx=False,
 )
