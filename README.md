@@ -1,6 +1,6 @@
-# jwAlbums
-
 ![jwAlbums product summary](jwAlbums_product_summary.png)
+
+# jwAlbums
 
 jwAlbums copies the photos and videos from your iPhone **Photos albums** into ordinary
 Windows folders. It makes one folder per album and keeps your Photos folder structure.
